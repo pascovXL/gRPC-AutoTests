@@ -12,6 +12,7 @@ service SellerService {
     rpc DeleteSeller (SellerID) returns (MessageResponse);
     rpc GetAllSellers (EmptyRequest) returns (stream SellerResponse);
     rpc GetSellersByPhone (GetSellersByPhoneRequest) returns (GetSellersByPhoneReponse);
+    // Ручка больше для практики - должна возвращать ненулевую сумму, если передана дата >= текущей
     rpc SellerMoneyOnDate (SellerMoneyOnDateRequest) returns (SellerMoneyOnDateResponse);
 }
 
