@@ -25,3 +25,13 @@ build-backend = "poetry.core.masonry.api"
 
 [tool.pytest.ini_options]
 addopts = "--alluredir=allure-results"
+
+[[tool.poetry.source]]
+name = "mirror"
+url = "https://mirrors.aliyun.com/pypi/simple/"
+priority = "explicit"
+
+
+[tool.poetry.group.dev.dependencies]
+pytest = "^8.4.2"
+

@@ -1,0 +1,2 @@
+Error: StatusCode.INVALID_ARGUMENT
+Details: BIK must contain 9 characters
