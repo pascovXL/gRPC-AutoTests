@@ -4,6 +4,7 @@ import grpc
 
 from helpers.untils import assert_seller_response
 
+
 @allure.feature("Получение продавца")
 @allure.story("Проверка успешного получения продавца")
 @allure.tag("Positive")
@@ -12,6 +13,7 @@ def test_get_seller(grpc_client, create_seller):
     response = grpc_client.get_seller(seller_id)
     with allure.step("Проверяем корректность ответа сервера"):
         assert_seller_response(response=response, existing_data=existing_data, seller_id=seller_id)
+
 
 @allure.feature("Получение продавца")
 @allure.story("Проверка получения несуществующего продавца")

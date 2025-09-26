@@ -19,6 +19,7 @@ def test_block_seller(grpc_client, create_seller, is_blocked):
     with allure.step("Проверяем что статус is_blocked поменялся правильно"):
         assert response.is_blocked == is_blocked
 
+
 @allure.feature("Блокировка продавца")
 @allure.story("Проверка блокировки несуществующего продавца")
 @allure.tag("Negative")
@@ -31,6 +32,7 @@ def test_block_seller_with_exist(grpc_client, create_seller):
 
     with allure.step("Проверяем что сервер вернул ошибку NOT_FOUND"):
         assert except_info.value.code() == grpc.StatusCode.NOT_FOUND
+
 
 @pytest.mark.parametrize("is_blocked", [
     True,

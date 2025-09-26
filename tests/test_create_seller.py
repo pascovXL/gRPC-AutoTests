@@ -3,6 +3,7 @@ import allure
 import grpc
 from helpers.untils import prepare_custom_user_data
 
+
 @allure.feature("Создание продавца")
 @allure.story("Проверка создания продавца с валидными данными")
 @allure.tag("Positive")
@@ -10,6 +11,7 @@ def test_create_seller_with_validate_data(grpc_client, user_data):
     response = grpc_client.create_seller(user_data)
     with allure.step("Проверяем валидный ответ сервера"):
         assert response.seller_id > 0
+
 
 @allure.feature("Создание продавца")
 @allure.story("Проверка создания продавца с невалидным номером телефона")
@@ -31,6 +33,7 @@ def test_create_seller_with_invalid_phone_data(grpc_client, user_data, field, va
     with allure.step("Проверяем что сервер вернул ошибку INVALID_ARGUMENT"):
         assert except_info.value.code() == grpc.StatusCode.INVALID_ARGUMENT
 
+
 @allure.feature("Создание продавца")
 @allure.story("Проверка создания продавца с невалидной почтой")
 @allure.tag("Negative")
@@ -49,6 +52,7 @@ def test_create_seller_with_invalid_email_data(grpc_client, user_data, field, va
     with allure.step("Проверяем что сервер вернул ошибку INVALID_ARGUMENT"):
         assert except_info.value.code() == grpc.StatusCode.INVALID_ARGUMENT
 
+
 @allure.feature("Создание продавца")
 @allure.story("Проверка создания продавца с невалидным инн")
 @allure.tag("Negative")
@@ -66,6 +70,7 @@ def test_create_seller_with_invalid_inn_data(grpc_client, user_data, field, valu
     with allure.step("Проверяем что сервер вернул ошибку INVALID_ARGUMENT"):
         assert except_info.value.code() == grpc.StatusCode.INVALID_ARGUMENT
 
+
 @allure.feature("Создание продавца")
 @allure.story("Проверка создания продавца с невалидным БИК")
 @allure.tag("Negative")
@@ -82,6 +87,7 @@ def test_create_seller_with_invalid_bik_data(grpc_client, user_data, field, valu
 
     with allure.step("Проверяем что сервер вернул ошибку INVALID_ARGUMENT"):
         assert except_info.value.code() == grpc.StatusCode.INVALID_ARGUMENT
+
 
 @allure.feature("Создание продавца")
 @allure.story("Проверка создания продавца с повторным инн")

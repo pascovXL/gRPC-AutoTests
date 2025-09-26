@@ -4,6 +4,7 @@ from client.grpc_out import seller_service_pb2_grpc
 from client.grpc_out import seller_service_pb2
 from helpers.interceptor import AllureLoggingInterceptor
 
+
 class SellerClient:
     def __init__(self, channel: grpc.Channel):
         intercepted_channel = grpc.intercept_channel(channel, AllureLoggingInterceptor())

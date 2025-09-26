@@ -1,5 +1,6 @@
 import allure
 
+
 @allure.feature("Получение всех продавцов")
 @allure.story("Проверка наличия нового продавца в спике всех продавцов")
 @allure.tag("Positive")
