@@ -7,6 +7,7 @@ from client.seller_client import SellerClient
 def pytest_addoption(parser):
     parser.addoption("--api_url", default="193.108.113.4:82")
 
+
 @pytest.fixture(scope="session")
 def grpc_channel(request):
     api_url = request.config.getoption("--api_url")
@@ -14,9 +15,11 @@ def grpc_channel(request):
     yield channel
     channel.close()
 
+
 @pytest.fixture(scope="session")
 def grpc_client(grpc_channel):
     return SellerClient(grpc_channel)
+
 
 @pytest.fixture()
 def user_data():
@@ -29,6 +32,7 @@ def user_data():
         "inn": fake.random_int(min=10 ** 9, max=10 ** 10 - 1),
         "phone": fake.numerify(text=f'+7{10 * "#"}'),
     }
+
 
 @pytest.fixture
 def create_seller(grpc_client, user_data):
