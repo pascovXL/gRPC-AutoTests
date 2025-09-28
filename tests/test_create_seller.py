@@ -36,9 +36,10 @@ def test_create_seller_with_invalid_phone_data(grpc_client, user_data, value):
                 grpc_client.create_seller(test_data)
 
     with allure.step("Проверяем что сервер вернул ошибку INVALID_ARGUMENT"):
-        assert except_info.value.code() == grpc.StatusCode.INVALID_ARGUMENT, (f"Ожидалась ошибка INVALID_ARGUMENT, "
-                                                                              f"но получили: {except_info.value.code}, "
-                                                                              f"Сообщение: {except_info.value.details()}")
+        assert except_info.value.code() == grpc.StatusCode.INVALID_ARGUMENT, \
+            (f"Ожидалась ошибка INVALID_ARGUMENT, "
+             f"но получили: {except_info.value.code}, "
+             f"Сообщение: {except_info.value.details()}")
 
 
 @allure.feature("Создание продавца")
@@ -62,9 +63,10 @@ def test_create_seller_with_invalid_email_data(grpc_client, user_data, value):
                 grpc_client.create_seller(test_data)
 
     with allure.step("Проверяем что сервер вернул ошибку INVALID_ARGUMENT"):
-        assert except_info.value.code() == grpc.StatusCode.INVALID_ARGUMENT, (f"Ожидалась ошибка INVALID_ARGUMENT, "
-                                                                              f"но получили: {except_info.value.code}, "
-                                                                              f"Сообщение: {except_info.value.details()}")
+        assert except_info.value.code() == grpc.StatusCode.INVALID_ARGUMENT, \
+            (f"Ожидалась ошибка INVALID_ARGUMENT, "
+             f"но получили: {except_info.value.code}, "
+             f"Сообщение: {except_info.value.details()}")
 
 
 @allure.feature("Создание продавца")
@@ -86,9 +88,10 @@ def test_create_seller_with_invalid_inn_data(grpc_client, user_data, value):
                 grpc_client.create_seller(test_data)
 
     with allure.step("Проверяем что сервер вернул ошибку INVALID_ARGUMENT"):
-        assert except_info.value.code() == grpc.StatusCode.INVALID_ARGUMENT, (f"Ожидалась ошибка INVALID_ARGUMENT, "
-                                                                              f"но получили: {except_info.value.code}, "
-                                                                              f"Сообщение: {except_info.value.details()}")
+        assert except_info.value.code() == grpc.StatusCode.INVALID_ARGUMENT, \
+            (f"Ожидалась ошибка INVALID_ARGUMENT, "
+             f"но получили: {except_info.value.code}, "
+             f"Сообщение: {except_info.value.details()}")
 
 
 @allure.feature("Создание продавца")
@@ -110,9 +113,10 @@ def test_create_seller_with_invalid_bik_data(grpc_client, user_data, value):
                 grpc_client.create_seller(test_data)
 
     with allure.step("Проверяем что сервер вернул ошибку INVALID_ARGUMENT"):
-        assert except_info.value.code() == grpc.StatusCode.INVALID_ARGUMENT, (f"Ожидалась ошибка INVALID_ARGUMENT, "
-                                                                              f"но получили: {except_info.value.code}, "
-                                                                              f"Сообщение: {except_info.value.details()}")
+        assert except_info.value.code() == grpc.StatusCode.INVALID_ARGUMENT, \
+            (f"Ожидалась ошибка INVALID_ARGUMENT, "
+             f"но получили: {except_info.value.code}, "
+             f"Сообщение: {except_info.value.details()}")
 
 
 @allure.feature("Создание продавца")
@@ -135,6 +139,7 @@ def test_create_seller_with_existing_inn(grpc_client, user_data):
             grpc_client.create_seller(second_test_data)
 
     with allure.step("Проверяем что сервер вернул ошибку ALREADY_EXISTS при создании продавца с таким же инн"):
-        assert except_info.value.code() == grpc.StatusCode.ALREADY_EXISTS, (f"Ожидалась ошибка INVALID_ARGUMENT, "
-                                                                            f"но получили: {except_info.value.code}, "
-                                                                            f"Сообщение: {except_info.value.details()}")
+        assert except_info.value.code() == grpc.StatusCode.ALREADY_EXISTS, \
+            (f"Ожидалась ошибка INVALID_ARGUMENT, "
+             f"но получили: {except_info.value.code}, "
+             f"Сообщение: {except_info.value.details()}")

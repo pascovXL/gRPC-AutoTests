@@ -15,13 +15,16 @@ def test_get_seller_by_phone(grpc_client, create_seller):
         response = grpc_client.get_seller_by_phone(phone=phone)
 
     with allure.step("Проверяем что сервер вернул нужного продавца"):
-        assert response.total_count == 1, (f"Ожидалось total_count=1, но получено {response.total_count}/"
-                                           f"Телефон для поиска {phone}, созданный seller_id = {seller_id}")
-        assert len(response.sellers) == 1, (f"Ожидалось 1 продавец в ответе, но получено {len(response.sellers)}/"
-                                            f"Телефон для поиска {phone}, созданный seller_id = {seller_id}")
-        assert response.sellers[0].id == seller_id, (f"ID продавца не совпадает с ID созданным/"
-                                                     f"Ожидаемый seller_id: {seller_id}, полученный: {response.sellers[0].id}/"
-                                                     f"Телефон для поиска {phone}")
+        assert response.total_count == 1, \
+            (f"Ожидалось total_count=1, но получено {response.total_count}/"
+             f"Телефон для поиска {phone}, созданный seller_id = {seller_id}")
+        assert len(response.sellers) == 1, \
+            (f"Ожидалось 1 продавец в ответе, но получено {len(response.sellers)}/"
+             f"Телефон для поиска {phone}, созданный seller_id = {seller_id}")
+        assert response.sellers[0].id == seller_id, \
+            (f"ID продавца не совпадает с ID созданным/"
+             f"Ожидаемый seller_id: {seller_id}, полученный: {response.sellers[0].id}/"
+             f"Телефон для поиска {phone}")
 
 
 @allure.feature("Получение продавца по номеру телефона")
@@ -33,9 +36,11 @@ def test_get_seller_by_not_existing_phone(grpc_client):
         response = grpc_client.get_seller_by_phone(phone="+75541")
 
     with allure.step("Проверяем что сервер вернул 0 продавцов"):
-        assert response.total_count == 0, (f"Ожидалось total_count=1, но получено {response.total_count}/"
-                                           f"Телефон для поиска {+75541}, найденные продавцы = "
-                                           f"{[s.id for s in response.sellers]}")
-        assert len(response.sellers) == 0, (f"Ожидалось 0 продавцов, но получено {len(response.sellers)}/"
-                                            f"Телефон для поиска {+75541}, найденные продавцы = "
-                                            f"{[s.id for s in response.sellers]}")
+        assert response.total_count == 0, \
+            (f"Ожидалось total_count=1, но получено {response.total_count}/"
+             f"Телефон для поиска {+75541}, найденные продавцы = "
+             f"{[s.id for s in response.sellers]}")
+        assert len(response.sellers) == 0, \
+            (f"Ожидалось 0 продавцов, но получено {len(response.sellers)}/"
+             f"Телефон для поиска {+75541}, найденные продавцы = "
+             f"{[s.id for s in response.sellers]}")

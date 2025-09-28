@@ -23,19 +23,29 @@ def test_seller_money_on_future_date(grpc_client, create_seller):
         response = grpc_client.seller_money_on_date(seller_id=seller_id, on_date=on_date)
 
     with allure.step("Проверяем что сервер вернул валидные поля"):
-        assert response.orders_count.created >= 0, (f"Ожидалось что поле created существует и не отрицательное, "
-                                                    f"фактический результат: {response.orders_count.created}")
-        assert response.orders_count.sended >= 0, (f"Ожидалось что поле sended существует и не отрицательное, "
-                                                   f"фактический результат: {response.orders_count.sended}")
-        assert response.orders_count.delivered >= 0, (f"Ожидалось что поле delivered существует и не отрицательное, "
-                                                      f"фактический результат: {response.orders_count.delivered}")
-        assert response.delivered_amount.currency_code == "RUB", (
-            f"Ожидалось что поле currency_code существует и вернет RUB, "
-            f"фактический результат: {response.delivered_amount.currency_code}")
-        assert response.delivered_amount.units >= 0, (f"Ожидалось что поле units существует и не отрицательное, "
-                                                      f"фактический результат: {response.delivered_amount.units}")
-        assert response.delivered_amount.nanos >= 0, (f"Ожидалось что поле nanos существует и не отрицательное, "
-                                                      f"фактический результат: {response.delivered_amount.nanos}")
+        assert response.orders_count.created >= 0, \
+            (f"Ожидалось что поле created существует и не отрицательное, "
+             f"фактический результат: {response.orders_count.created}")
+
+        assert response.orders_count.sended >= 0, \
+            (f"Ожидалось что поле sended существует и не отрицательное, "
+             f"фактический результат: {response.orders_count.sended}")
+
+        assert response.orders_count.delivered >= 0, \
+            (f"Ожидалось что поле delivered существует и не отрицательное, "
+             f"фактический результат: {response.orders_count.delivered}")
+
+        assert response.delivered_amount.currency_code == "RUB", \
+            (f"Ожидалось что поле currency_code существует и вернет RUB, "
+             f"фактический результат: {response.delivered_amount.currency_code}")
+
+        assert response.delivered_amount.units >= 0, \
+            (f"Ожидалось что поле units существует и не отрицательное, "
+             f"фактический результат: {response.delivered_amount.units}")
+
+        assert response.delivered_amount.nanos >= 0, \
+            (f"Ожидалось что поле nanos существует и не отрицательное, "
+             f"фактический результат: {response.delivered_amount.nanos}")
 
 
 @allure.feature("Получение финансовой информации продавца на дату")
@@ -58,13 +68,22 @@ def test_seller_money_on_past_date(grpc_client, create_seller):
         response = grpc_client.seller_money_on_date(seller_id=seller_id, on_date=on_date)
 
     with allure.step("Проверка что сервер возвращает пустые поля"):
-        assert response.orders_count.created == 0, (f"Ожидалось что поле created пустое, "
-                                                    f"фактический результат {response.orders_count.created}")
-        assert response.orders_count.sended == 0, (f"Ожидалось что поле sended пустое, "
-                                                   f"фактический результат {response.orders_count.sended}")
-        assert response.orders_count.delivered == 0, (f"Ожидалось что поле delivered пустое, "
-                                                      f"фактический результат {response.orders_count.delivered}")
-        assert response.delivered_amount.units == 0, (f"Ожидалось что поле units пустое, "
-                                                      f"фактический результат {response.delivered_amount.units}")
-        assert response.delivered_amount.nanos == 0, (f"Ожидалось что поле nanos пустое, "
-                                                      f"фактический результат {response.delivered_amount.nanos}")
+        assert response.orders_count.created == 0, \
+            (f"Ожидалось что поле created пустое, "
+             f"фактический результат {response.orders_count.created}")
+
+        assert response.orders_count.sended == 0, \
+            (f"Ожидалось что поле sended пустое, "
+             f"фактический результат {response.orders_count.sended}")
+
+        assert response.orders_count.delivered == 0, \
+            (f"Ожидалось что поле delivered пустое, "
+             f"фактический результат {response.orders_count.delivered}")
+
+        assert response.delivered_amount.units == 0, \
+            (f"Ожидалось что поле units пустое, "
+             f"фактический результат {response.delivered_amount.units}")
+
+        assert response.delivered_amount.nanos == 0, \
+            (f"Ожидалось что поле nanos пустое, "
+             f"фактический результат {response.delivered_amount.nanos}")

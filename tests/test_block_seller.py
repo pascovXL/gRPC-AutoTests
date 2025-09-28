@@ -20,8 +20,9 @@ def test_block_seller(grpc_client, create_seller, is_blocked):
             response = grpc_client.get_seller(seller_id=seller_id)
 
         with allure.step("Проверяем что статус is_blocked поменялся правильно"):
-            assert response.is_blocked == is_blocked, (f"Ожидаемый статус {is_blocked}, "
-                                                       f"но получили {response.is_blocked}")
+            assert response.is_blocked == is_blocked, \
+                (f"Ожидаемый статус {is_blocked}, "
+                 f"но получили {response.is_blocked}")
 
 
 @allure.feature("Блокировка продавца")
@@ -38,8 +39,9 @@ def test_block_seller_with_exist(grpc_client, create_seller):
             grpc_client.block_seller(seller_id=seller_id, is_blocked=True)
 
     with allure.step("Проверяем что сервер вернул ошибку NOT_FOUND"):
-        assert except_info.value.code() == grpc.StatusCode.NOT_FOUND, (f"Ожидалась ошибка NOT_FOUND,"
-                                                                       f" но получили {except_info.value.code}")
+        assert except_info.value.code() == grpc.StatusCode.NOT_FOUND, \
+            (f"Ожидалась ошибка NOT_FOUND,"
+             f" но получили {except_info.value.code}")
 
 
 @allure.feature("Блокировка продавца")
@@ -61,4 +63,6 @@ def test_double_block_seller(grpc_client, create_seller, is_blocked):
         response = grpc_client.get_seller(seller_id=seller_id)
 
     with allure.step("Проверяем что статус is_blocked поменялся правильно"):
-        assert response.is_blocked == is_blocked
+        assert response.is_blocked == is_blocked, \
+            (f"Ожидаемый статус: {is_blocked},"
+             f"Фактический результат: {response.is_blocked}")
