@@ -1,5 +1,6 @@
 import grpc
 import allure
+
 from client.grpc_out import seller_service_pb2_grpc
 from client.grpc_out import seller_service_pb2
 from helpers.interceptor import AllureLoggingInterceptor
