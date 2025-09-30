@@ -1,6 +1,7 @@
 import grpc
 import pytest
 import allure
+import time
 
 
 @allure.feature("Удаление продавца")
@@ -12,6 +13,7 @@ def test_delete_seller(grpc_client, create_seller):
 
     with allure.step(f"Удаляем созданного продавца с ID: {seller_id}"):
         grpc_client.delete_seller(seller_id=seller_id)
+        time.sleep(5)
         with allure.step(f"Попытка получить данные о продавце с ID: {seller_id}"):
             with pytest.raises(grpc.RpcError) as except_info:
                 grpc_client.get_seller(seller_id=seller_id)

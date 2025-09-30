@@ -1,0 +1,14 @@
+{
+  "sellers": [
+    {
+      "id": "28814",
+      "companyName": "Xavier Morris",
+      "phone": "+74963722508",
+      "email": "thompsontina@example.com",
+      "accountNumber": "53264812900505599587",
+      "inn": "9242988529",
+      "bik": "114536040"
+    }
+  ],
+  "totalCount": "1"
+}

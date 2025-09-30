@@ -1,0 +1,12 @@
+{
+  "ordersCount": {
+    "created": "2",
+    "sended": "28",
+    "delivered": "16"
+  },
+  "deliveredAmount": {
+    "currencyCode": "RUB",
+    "units": "488571",
+    "nanos": 30000000
+  }
+}
