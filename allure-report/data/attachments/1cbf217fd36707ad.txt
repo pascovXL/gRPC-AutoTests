@@ -1,0 +1,2 @@
+Error: StatusCode.NOT_FOUND
+Details: Seller not found

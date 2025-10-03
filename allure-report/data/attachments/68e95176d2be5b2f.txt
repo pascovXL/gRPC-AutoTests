@@ -1,0 +1,2 @@
+Error: StatusCode.ALREADY_EXISTS
+Details: Seller with same inn already exists
